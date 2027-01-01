@@ -1,2 +1,2 @@
-@import "@bigbinary/neetoui";
+@import "../../../node_modules/@bigbinary/neetoui/index.css";
 @import "react-toastify/dist/ReactToastify.min.css";

@@ -3,10 +3,10 @@ import React from "react";
 import NavBar from "components/NavBar";
 
 const Container = ({ children }) => (
-  <div className="flex min-h-screen bg-gray-50">
+  <div className="flex min-h-screen bg-white">
     <NavBar />
-    <main className="flex-1 overflow-y-auto p-8">
-      <div className="mx-auto max-w-4xl">{children}</div>
+    <main className="flex-1 overflow-y-auto px-12 py-10">
+      <div className="max-w-5xl">{children}</div>
     </main>
   </div>
 );

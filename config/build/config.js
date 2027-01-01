@@ -11,6 +11,7 @@ const alias = {
   path: require.resolve("path-browserify"),
   buffer: require.resolve("buffer"),
   stream: require.resolve("stream-browserify"),
+  util: require.resolve("util/"),
   apis: absolutePath("src/apis"),
   common: absolutePath("src/common"),
   components: absolutePath("src/components"),

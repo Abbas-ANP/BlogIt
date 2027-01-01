@@ -1,35 +1,28 @@
 import React from "react";
 
-import { ListDetails, Edit } from "@bigbinary/neeto-icons";
-import { Typography } from "@bigbinary/neetoui";
+import { Book, ListDetails } from "@bigbinary/neeto-icons";
+import { Avatar } from "@bigbinary/neetoui";
 import { NavLink } from "react-router-dom";
 
 const NavBar = () => (
-  <aside className="flex h-screen w-60 flex-col border-r border-gray-200 bg-white p-4">
-    <div className="mb-8 px-2">
-      <Typography className="text-indigo-600" style="h3" weight="bold">
-        BlogIt
-      </Typography>
+  <aside className="sticky top-0 flex h-screen w-16 shrink-0 flex-col items-center justify-between border-r border-gray-200 bg-white py-5">
+    <div className="flex flex-col items-center space-y-5">
+      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gray-900 text-white">
+        <Book size={20} />
+      </div>
+      <nav className="flex flex-col items-center space-y-2">
+        <NavLink
+          exact
+          activeClassName="bg-gray-100 text-gray-900"
+          className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100"
+          title="Blog posts"
+          to="/"
+        >
+          <ListDetails size={20} />
+        </NavLink>
+      </nav>
     </div>
-    <nav className="flex flex-col space-y-2">
-      <NavLink
-        exact
-        activeClassName="bg-indigo-50 text-indigo-600"
-        className="flex items-center space-x-3 rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-        to="/"
-      >
-        <ListDetails size={20} />
-        <span>Blog Posts</span>
-      </NavLink>
-      <NavLink
-        activeClassName="bg-indigo-50 text-indigo-600"
-        className="flex items-center space-x-3 rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-        to="/posts/create"
-      >
-        <Edit size={20} />
-        <span>Create Post</span>
-      </NavLink>
-    </nav>
+    <Avatar size="medium" user={{ name: "User" }} />
   </aside>
 );
 

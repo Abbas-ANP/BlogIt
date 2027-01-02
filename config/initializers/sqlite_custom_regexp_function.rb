@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
-ActiveRecord::ConnectionAdapters::AbstractAdapter.class_eval do
-  alias_method :orig_initialize, :initialize
+if defined?(ActiveRecord::ConnectionAdapters::SQLite3Adapter)
+  ActiveRecord::ConnectionAdapters::SQLite3Adapter.class_eval do
+    alias_method :original_initialize, :initialize
 
-  def initialize(connection, logger = nil, pool = nil)
-    orig_initialize(connection, logger, pool)
+    def initialize(*args)
+      original_initialize(*args)
 
-    if connection.is_a?(SQLite3::Database)
-      connection.create_function("regexp", 2) do |fn, pattern, expr|
-        matcher = Regexp.new(pattern.to_s, Regexp::IGNORECASE)
-        fn.result = expr.to_s.match(matcher) ? 1 : 0
+      raw_connection.create_function("regexp", 2) do |function, pattern, expression|
+        regex_matcher = Regexp.new(pattern.to_s, Regexp::IGNORECASE)
+        function.result = expression.to_s.match(regex_matcher) ? 1 : 0
       end
     end
   end

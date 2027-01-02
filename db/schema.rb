@@ -10,7 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2027_01_02_063820) do
+ActiveRecord::Schema[8.0].define(version: 2027_01_02_064932) do
+  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
+  end
+
   create_table "posts", force: :cascade do |t|
     t.string "title", null: false
     t.text "description", null: false
@@ -19,7 +22,7 @@ ActiveRecord::Schema[8.0].define(version: 2027_01_02_063820) do
     t.boolean "is_bloggable", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "slug"
+    t.string "slug", null: false
     t.index ["slug"], name: "index_posts_on_slug", unique: true
     t.check_constraint "length(description) <= 10000", name: "description_max_length"
     t.check_constraint "length(title) <= 125", name: "title_max_length"

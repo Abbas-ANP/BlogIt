@@ -5,4 +5,9 @@ class PostsController < ApplicationController
     posts = Post.all.order(created_at: :desc)
     render status: :ok, json: { posts: }
   end
+
+  def show
+    post = Post.find_by!(slug: params[:slug])
+    render status: :ok, json: { post: }
+  end
 end
